@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shut the Box Roguelite v0.1</title>
+<meta name="claude:search" content="Przeglądarkowy prototyp gry Shut the Box Roguelite: rzucasz kośćmi i zamykasz drewniane klapki 1–9, żeby zdobyć próg punktów na ośmiu planszach. Między planszami w sklepie kupujesz klapki specjalne i kości, które budują jeden z trzech stylów gry. Wygląda jak drewniana skrzynka z bordowym suknem. Gra kościana w stylu Balatro, roguelite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: karczemna gra w kości, ciepła i namacalna; prototyp, więc czytelność przed ozdobą.
+   IDEA: drewniana skrzynka Shut the Box z suknem — klapki są przyciskami, kości leżą na suknie.
+   PICTURE: plansza klapek i kości to obraz; zajmuje pierwszy ekran.
+   COLOUR+TYPE: orzech #6b3f22, bordowe sukno #5a1624, kość słoniowa #f4ead8, mosiądz #d9a441; Alfa Slab One na cyfrach, Figtree w tekście.
+   LAYOUT: jedna kolumna do 760px: stan → klapki → kości → akcje → log; sklep zamiast planszy. */
+:root{color-scheme:light dark;--bg:light-dark(#efe6d6,#1b1210);--ink:light-dark(#2a1a12,#f4ead8);--muted:light-dark(#6e5a4c,#bfae9a);--wood:#6b3f22;--wood2:#8a5530;--felt:#5a1624;--felt2:#6e1d2e;--ivory:#f4ead8;--brass:#d9a441;--card:light-dark(#fff8ec,#2a1d18);--line:light-dark(#d8c8b0,#4a362c);
+--chain:#3d7bd9;--precision:#c9861a;--risk:#c2364a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(3vw,12px) 40px}
+h1{font:400 clamp(26px,5vw,36px)/1.05 'Alfa Slab One',serif;margin:4px 0 2px;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--wood);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--wood);color:var(--ivory)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.stat b{display:block;font:400 20px 'Alfa Slab One',serif}.stat span{font-size:13px;color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;position:relative;margin:6px 0 2px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--brass)}.bar u{position:absolute;inset:0 auto 0 0;background:var(--brass);opacity:.4;text-decoration:none}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="top"><div><h1>Shut the Box Roguelite</h1><p class="sub">Prototyp v0.1 · <span id="seedl"></span></p></div>
+<button id="newrun">Nowy run</button></div>
+<div id="hud"></div>
+
+<style>
+.box{background:linear-gradient(var(--wood2),var(--wood));border-radius:18px;padding:12px;box-shadow:0 8px 0 #3e2412,0 14px 24px #0005;margin:12px 0}
+.felt{background:radial-gradient(ellipse at 50% 30%,var(--felt2),var(--felt));border-radius:10px;padding:14px 10px 16px;box-shadow:inset 0 3px 10px #0007}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tab{width:calc((100% - 48px)/9);min-width:30px;max-width:64px;height:86px;padding:4px 2px;border-radius:6px 6px 3px 3px;border:0;background:linear-gradient(#f8efdd,#e3d2b2);color:#2a1a12;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 4px 0 #b89d72;transition:transform .12s}
+.tab .v{font:400 clamp(20px,4.6vw,28px)/1 'Alfa Slab One',serif}
+.tab .sp{font-size:10px;line-height:1.1;font-weight:800;text-align:center;color:#fff;border-radius:4px;padding:2px 3px;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab.sel{transform:translateY(-8px);box-shadow:0 12px 0 #b89d72,0 0 0 3px var(--brass)}
+.tab.closed{height:40px;background:linear-gradient(#4a2a16,#3a2010);color:#8a6a50;box-shadow:none;margin-top:46px}
+.tab.closed .sp{display:none}
+.dice{display:flex;gap:12px;justify-content:center;margin-top:16px;min-height:64px;flex-wrap:wrap}
+.die{width:60px;height:60px;border-radius:12px;background:var(--ivory);color:#2a1a12;display:grid;place-items:center;font:400 28px 'Alfa Slab One',serif;box-shadow:0 4px 0 #b8a88c;position:relative;border:0;padding:0}
+.die small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:600 11px Figtree;color:var(--ivory);white-space:nowrap}
+.die:disabled{opacity:1;cursor:default}
+.die.adj{box-shadow:0 4px 0 #b8a88c,0 0 0 3px var(--brass)}
+.empty{color:#e9c9cf;font-size:15px;align-self:center}
+.picker{display:flex;gap:6px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.picker button{min-width:44px;padding:0;background:var(--ivory);color:#2a1a12;border-color:var(--brass)}
+</style>
+<div id="main"></div>
+
+<style>
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.prev{min-height:24px;font-weight:600;margin:4px 0}
+.prev.ok{color:light-dark(#2f6b2f,#9fd89f)}
+.log{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;max-height:180px;overflow:auto}
+.log p{margin:2px 0}.log p:last-child{font-weight:600}
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.offer{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.offer h3{margin:0;font-size:17px}.offer .tag{font-size:12px;font-weight:800;color:var(--c)}.offer p{margin:0;font-size:14px;flex:1}
+.offer.sold{opacity:.45}
+@media(max-width:600px){.shop{grid-template-columns:minmax(0,1fr)}}
+.build{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border-radius:8px;padding:4px 8px;font-size:13px;background:var(--card);border:1px solid var(--line)}
+.chip b{font-family:'Alfa Slab One',serif;font-weight:400}
+.chip.sp{border-color:var(--c);box-shadow:inset 4px 0 0 var(--c)}
+button.chip{min-height:44px}
+h2{font:400 22px 'Alfa Slab One',serif;margin:18px 0 6px}
+details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+details li{margin:4px 0}
+.end{text-align:center;padding:24px 8px}.end h2{font-size:clamp(28px,6vw,40px)}
+</style>
+<details><summary>Zasady prototypu v0.1</summary><ul>
+<li>8 plansz, próg rośnie ×1,4. Na planszę masz 6 rzutów i 2 przerzuty (przerzut nie zużywa rzutu).</li>
+<li>Zaznacz klapki o sumie równej rzutowi i zamknij. Punkty = suma klapek × mnożnik. Mnożnik serii startuje od ×1 i rośnie o +1 po każdym zamknięciu.</li>
+<li>Przed rzutem możesz zabankować punkty z serii — mnożnik wraca do ×1, klapki zostają. Pęknięcie (brak ruchu) kasuje niezabankowane punkty i otwiera wszystkie klapki.</li>
+<li>Shut the Box (wszystkie zamknięte): seria ×3, +3 złota, auto-bank i reset planszy.</li>
+<li>Gdy zamknięte są wszystkie klapki 7 i wyżej, możesz rzucić jedną kością.</li>
+<li>Koniec rzutów = auto-bank. Wygrana plansza: +3 złota i +1 za każdy niewykorzystany rzut. Sklep po każdej planszy.</li>
+<li>Kość ze złotą ramką można ustawić: kliknij ją.</li>
+</ul></details>
+</div>
+
+<script src="engine.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC = {chain:'var(--chain)', precision:'var(--precision)', risk:'var(--risk)'};
+let s, sel = new Set(), pick = -1, removeMode = false, slotFor = -1;
+
+function start(seed){ s = STB.newRun(seed); sel.clear(); pick = -1; removeMode = false; slotFor = -1; render(); }
+function act(fn){ fn(); if (!s.board || !s.board.roll) { sel.clear(); pick = -1; } render(); }
+
+function hud(){
+  const b = s.board, tgt = b.target;
+  const pct = x => Math.min(100, 100 * x / tgt);
+  return `<div class="stats">
+    <div class="stat"><span>Plansza</span><b>${s.boardIndex + 1}/${s.cfg.boards}</b></div>
+    <div class="stat"><span>Mnożnik serii</span><b>×${b.mult}</b></div>
+    <div class="stat"><span>Rzuty · przerzuty</span><b>${b.rollsLeft} · ${b.rerolls}</b></div>
+    <div class="stat"><span>Złoto</span><b>${s.gold}</b></div></div>
+    <div class="bar"><u style="width:${pct(b.banked + b.unbanked)}%"></u><i style="width:${pct(b.banked)}%"></i></div>
+    <div class="barl"><span>Bank ${b.banked} + seria ${b.unbanked}</span><span>Próg ${tgt}</span></div>`;
+}
+
+function tabHtml(t, i, interactive){
+  const open = s.board ? s.board.open[i] : true;
+  const c = t.sp ? STB.BY_ID[t.sp] : null;
+  return `<button class="tab ${open ? '' : 'closed'} ${sel.has(i) ? 'sel' : ''}" data-tab="${i}" ${interactive && open ? '' : 'disabled'} aria-label="Klapka ${t.v}${c ? ', ' + esc(c.name) : ''}">
+    <span class="v">${t.v}</span>${c ? `<span class="sp" style="background:${SC[c.style]}" title="${esc(c.desc)}">${esc(c.name)}</span>` : '<span></span>'}</button>`;
+}
+
+function boardView(){
+  const b = s.board, r = b.roll;
+  const dice = r ? r.dice.map((d, i) => `<button class="die ${STB.canAdjust(s, i) ? 'adj' : ''}" data-die="${i}" ${STB.canAdjust(s, i) ? '' : 'disabled'}>${d.value}<small>${esc(STB.BY_ID[d.id].name)}</small></button>`).join('')
+    : `<span class="empty">${b.rollsLeft ? 'Rzuć kośćmi' : 'Brak rzutów'}</span>`;
+  const picker = pick >= 0 ? `<div class="picker">${[1,2,3,4,5,6].map(v => `<button data-set="${v}">${v}</button>`).join('')}</div>` : '';
+  let prev = '', ok = false;
+  if (r) {
+    const sum = [...sel].reduce((a, i) => a + s.tabs[i].v, 0), need = STB.rollSum(r);
+    ok = sel.size > 0 && sum === need;
+    if (ok) { const p = STB.previewClose(s, [...sel]); prev = `${p.base} × ${p.rollMult} = ${p.points} pkt${p.closed.length > sel.size ? ' (Domino zamknie więcej)' : ''}${p.stb ? ' · SHUT THE BOX!' : ''}`; }
+    else prev = `Zaznaczone ${sum} / rzut ${need}`;
+  }
+  const stuck = r && !STB.anyClosurePossible(s);
+  return `<div class="box"><div class="felt"><div class="tabs">${s.tabs.map((t, i) => tabHtml(t, i, !!r)).join('')}</div>
+    <div class="dice">${dice}</div>${picker}</div></div>
+    <div class="prev ${ok ? 'ok' : ''}">${esc(prev)}${stuck ? ' · brak ruchu — przerzuć albo przyjmij pęknięcie' : ''}</div>
+    <div class="acts">
+      ${!r ? `<button class="pri" data-a="roll" ${b.rollsLeft ? '' : 'disabled'}>Rzuć</button>` : ''}
+      ${!r && STB.canOneDie(s) ? `<button data-a="roll1">Rzuć 1 kością</button>` : ''}
+      ${!r ? `<button data-a="bank" ${b.unbanked > 0 ? '' : 'disabled'}>Bank ${b.unbanked}</button>` : ''}
+      ${r ? `<button class="pri" data-a="close" ${ok ? '' : 'disabled'}>Zamknij</button>` : ''}
+      ${r ? `<button data-a="reroll" ${b.rerolls ? '' : 'disabled'}>Przerzuć (${b.rerolls})</button>` : ''}
+      ${stuck ? `<button data-a="bust">Pęknięcie</button>` : ''}
+    </div>`;
+}
+
+function buildHtml(){
+  const tabs = s.tabs.map((t, i) => {
+    const c = t.sp && STB.BY_ID[t.sp];
+    const inner = `<b>${t.v}</b>${c ? ' ' + esc(c.name) : ''}`;
+    return removeMode ? `<button class="chip ${c ? 'sp' : ''}" style="--c:${c ? SC[c.style] : ''}" data-rm="${i}">✕ ${inner}</button>`
+      : `<span class="chip ${c ? 'sp' : ''}" style="--c:${c ? SC[c.style] : ''}" title="${c ? esc(c.desc) : ''}">${inner}</span>`;
+  }).join('');
+  const dice = s.dice.concat(s.echo ? ['echo'] : []).map(id => { const c = STB.BY_ID[id];
+    return `<span class="chip ${c.style ? 'sp' : ''}" style="--c:${c.style ? SC[c.style] : ''}" title="${esc(c.desc || '')}">🎲 ${esc(c.name)}</span>`; }).join('');
+  return `<h2>Twój build</h2><div class="build">${tabs}</div><div class="build">${dice}</div>`;
+}
+
+function shopView(){
+  const sh = s.shop;
+  const offers = sh.offers.map((o, k) => { const c = STB.BY_ID[o.id];
+    const btn = o.sold ? '<button disabled>Kupione</button>'
+      : slotFor === k ? `<div class="acts"><button data-slot="0">Zamiast: ${esc(STB.BY_ID[s.dice[0]].name)}</button><button data-slot="1">Zamiast: ${esc(STB.BY_ID[s.dice[1]].name)}</button></div>`
+      : `<button class="pri" data-buy="${k}" ${s.gold >= o.price ? '' : 'disabled'}>Kup · ${o.price} zł.</button>`;
+    return `<div class="offer ${o.sold ? 'sold' : ''}" style="--c:${SC[c.style]}"><span class="tag">${STB.STYLE_NAMES[c.style]} · ${o.kind === 'tab' ? 'klapka ' + o.value : 'kość'}</span>
+      <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>${btn}</div>`; }).join('');
+  const max = Math.max(...s.tabs.map(t => t.v));
+  return `<h2>Sklep · złoto: ${s.gold}</h2><p class="sub">Następna plansza: próg ${STB.threshold(s.cfg, s.boardIndex + 1)}.</p>
+    <div class="shop">${offers}</div>
+    <div class="acts">
+      <button data-a="sreroll" ${s.gold >= sh.rerollPrice ? '' : 'disabled'}>Nowe oferty · ${sh.rerollPrice} zł.</button>
+      <button data-a="add" ${s.gold >= s.cfg.priceAddTab && max < s.cfg.maxTabValue ? '' : 'disabled'}>Dodaj klapkę ${max + 1} · ${s.cfg.priceAddTab} zł.</button>
+      <button data-a="rmmode" ${s.gold >= s.cfg.priceRemoveTab && s.tabs.length > s.cfg.minTabs ? '' : 'disabled'}>${removeMode ? 'Anuluj usuwanie' : 'Usuń klapkę · ' + s.cfg.priceRemoveTab + ' zł.'}</button>
+      <button class="pri" data-a="next">Dalej →</button></div>
+    ${removeMode ? '<p class="sub">Kliknij klapkę w buildzie poniżej, żeby ją usunąć.</p>' : ''}`;
+}
+
+function endView(){
+  const won = s.phase === 'won';
+  return `<div class="end"><h2>${won ? 'Run wygrany!' : 'Koniec runu'}</h2>
+    <p>${won ? 'Przeszedłeś wszystkie 8 plansz.' : `Plansza ${s.boardIndex + 1}: ${s.board.banked} / ${s.board.target} pkt.`}
+    Shut the Box: ${s.stats.stb} · pęknięcia: ${s.stats.busts}</p>
+    <button class="pri" data-a="again">Nowy run</button></div>`;
+}
+
+function render(){
+  $('seedl').textContent = 'ziarno ' + s.seed;
+  $('hud').innerHTML = s.phase === 'board' ? hud() : '';
+  const main = s.phase === 'board' ? boardView() : s.phase === 'shop' ? shopView() : endView();
+  const log = `<h2>Dziennik</h2><div class="log">${s.log.slice(-10).map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
+  $('main').innerHTML = main + buildHtml() + log;
+  const lg = document.querySelector('.log'); if (lg) lg.scrollTop = lg.scrollHeight;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || t.disabled) return;
+  const d = t.dataset;
+  if (t.id === 'newrun' || d.a === 'again') return start(Math.floor(Math.random() * 1e6));
+  if (d.tab !== undefined) { const i = +d.tab; sel.has(i) ? sel.delete(i) : sel.add(i); return render(); }
+  if (d.die !== undefined) { pick = pick === +d.die ? -1 : +d.die; return render(); }
+  if (d.set !== undefined) { STB.adjust(s, pick, +d.set); pick = -1; sel.clear(); return render(); }
+  if (d.buy !== undefined) { const k = +d.buy, o = s.shop.offers[k];
+    if (o.kind === 'die' && o.id !== 'echo') { slotFor = k; return render(); }
+    return act(() => STB.buy(s, k)); }
+  if (d.slot !== undefined) { const k = slotFor; slotFor = -1; return act(() => STB.buy(s, k, +d.slot)); }
+  if (d.rm !== undefined) { removeMode = false; return act(() => STB.removeTab(s, +d.rm)); }
+  const A = {
+    roll: () => STB.roll(s, false), roll1: () => STB.roll(s, true), bank: () => STB.bank(s),
+    close: () => { STB.close(s, [...sel]); sel.clear(); }, reroll: () => { STB.reroll(s); sel.clear(); }, bust: () => STB.giveUp(s),
+    sreroll: () => STB.shopReroll(s), add: () => STB.addTab(s), rmmode: () => { removeMode = !removeMode; },
+    next: () => { removeMode = false; slotFor = -1; STB.leaveShop(s); },
+  };
+  if (A[d.a]) act(A[d.a]);
+});
+start(Math.floor(Math.random() * 1e6));
+}
+</script>
+</body>
+</html>
