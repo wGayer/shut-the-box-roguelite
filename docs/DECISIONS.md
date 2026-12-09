@@ -6,6 +6,10 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
+| DEC-021 | v0.1: jedna plansza startowa — klasyczna (klapki 1–9, 2k6); bez talizmanów (Q-008) | Zaakceptowana | 2026-12-09 |
+| DEC-020 | Treść v0.1: 12 klapek specjalnych + 6 modyfikacji kości (Q-008) | Zaakceptowana | 2026-12-09 |
+| DEC-019 | Sklep po każdej planszy: 3 oferty (klapki/kości), przerzut oferty za złoto, usługa dodaj/usuń klapkę (Q-008) | Zaakceptowana | 2026-12-09 |
+| DEC-018 | Run w v0.1: 8 plansz liniowo, bez mapy i bossów (Q-008) | Zaakceptowana | 2026-12-09 |
 | DEC-017 | Złoto za: wygraną planszę, niewykorzystane rzuty, Shut the Box | Zaakceptowana | 2026-12-09 |
 | DEC-016 | Progi punktowe rosną o ok. 40% z planszy na planszę; wartość do weryfikacji symulacją | Zaakceptowana | 2026-12-09 |
 | DEC-015 | Shut the Box: ×3 na wynik serii + złoto; plansza się resetuje, gra toczy się dalej (zamyka Q-007) | Zaakceptowana | 2026-12-09 |
@@ -29,7 +33,7 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 | ID | Pytanie | Status |
 | --- | --- | --- |
 | Q-009 | Ile stylów gry na premierę (propozycja: 3 w v0.1, 6–8 na premierę) i jak mierzymy bramkę G2? | Otwarte |
-| Q-008 | Zakres prototypu v0.1: liczba plansz, sklep, liczba klapek specjalnych i kości | Otwarte |
+| Q-008 | Zakres prototypu v0.1: liczba plansz, sklep, liczba klapek specjalnych i kości | Zamknięte → DEC-018..021 |
 | Q-007 | Jak duży bonus za Shut the Box i jak często ma być osiągalny? | Zamknięte → DEC-015 |
 | Q-006 | Model rzutów i porażki: stałe rzuty, push your luck czy energia na run? | Zamknięte → DEC-011 |
 | Q-005 | Cena i model sprzedaży | Otwarte |
