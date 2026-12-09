@@ -37,6 +37,8 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
+| Q-011 | Balans liczb: próg planszy 1 (prototyp: 20), osłabienie Łańcuchów (Wachlarz), wzmocnienie Precyzji (sim/RESULTS.md) | Otwarte |
+| Q-010 | Jak naprawić styl Ryzyko? Shut the Box ok. 0,2 razy na run (suma 45 przy 6 rzutach po śr. 7) | Otwarte |
 | Q-009 | Ile stylów gry na premierę (propozycja: 3 w v0.1, 6–8 na premierę) i jak mierzymy bramkę G2? | Zamknięte → DEC-022..024 |
 | Q-008 | Zakres prototypu v0.1: liczba plansz, sklep, liczba klapek specjalnych i kości | Zamknięte → DEC-018..021 |
 | Q-007 | Jak duży bonus za Shut the Box i jak często ma być osiągalny? | Zamknięte → DEC-015 |
