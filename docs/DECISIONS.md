@@ -6,6 +6,8 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
+| DEC-026 | Mnożnik serii startuje od ×1 i rośnie o +1 za każdy rzut z zamknięciem; bankowanie zeruje go do ×1 (doprecyzowuje DEC-014) | Zaakceptowana | 2026-12-09 |
+| DEC-025 | Treść v0.1: 12 klapek i 6 kości wg [docs/content-v0.1.md](content-v0.1.md) | Zaakceptowana | 2026-12-09 |
 | DEC-024 | Bramka G2 = symulacja + runy Wiktora: bot każdego stylu wygrywa ≥30% runów i żaden styl nie jest >2× lepszy od innego; Wiktor wygrywa 3 różnymi stylami w ≤15 runach (Q-009) | Zaakceptowana | 2026-12-09 |
 | DEC-023 | Liczbę stylów na premierę ustalamy po vertical slice; cel roboczy 6–8 (Q-009) | Zaakceptowana | 2026-12-09 |
 | DEC-022 | Prototyp v0.1 ma dać 3 różne style gry (np. łańcuchy klapek, precyzja kości, push your luck / Shut the Box) (Q-009) | Zaakceptowana | 2026-12-09 |
