@@ -6,14 +6,19 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
-| DEC-012 | Kształt planszy: plansze startowe (jak talie w Balatro) + dodawanie i usuwanie klapek w trakcie runu | Proponowana | — |
-| DEC-011 | Model rundy (hybryda): N rzutów na planszę; po każdym zamknięciu bank albo grasz dalej; pęknięcie = tracisz niezabankowane punkty, plansza się resetuje | Proponowana | — |
-| DEC-010 | Wynik = punkty × mnożnik; mnożniki z efektów klapek i kości | Proponowana | — |
+| DEC-017 | Złoto za: wygraną planszę, niewykorzystane rzuty, Shut the Box | Zaakceptowana | 2026-12-09 |
+| DEC-016 | Progi punktowe rosną o ok. 40% z planszy na planszę; wartość do weryfikacji symulacją | Zaakceptowana | 2026-12-09 |
+| DEC-015 | Shut the Box: ×3 na wynik serii + złoto; plansza się resetuje, gra toczy się dalej (zamyka Q-007) | Zaakceptowana | 2026-12-09 |
+| DEC-014 | Formuła: (suma wartości zamkniętych klapek) × (mnożnik serii + mnożniki z klapek i kości) | Zaakceptowana | 2026-12-09 |
+| DEC-013 | 6 rzutów na planszę; 2 przerzuty na planszę (przed zamknięciem, nie zużywają rzutu) | Zaakceptowana | 2026-12-09 |
+| DEC-012 | Kształt planszy: plansze startowe (jak talie w Balatro) + dodawanie i usuwanie klapek w trakcie runu | Zaakceptowana | 2026-12-09 |
+| DEC-011 | Model rundy (hybryda): N rzutów na planszę; po każdym zamknięciu bank albo grasz dalej; pęknięcie = tracisz niezabankowane punkty, plansza się resetuje; każdy rzut zużywa jeden z N; bankowanie zeruje mnożnik serii; limit bankowań (np. 2) tylko w razie potrzeby (zamyka Q-006) | Zaakceptowana | 2026-12-09 |
+| DEC-010 | Wynik = punkty × mnożnik; mnożniki z efektów klapek i kości | Zaakceptowana | 2026-12-09 |
 | DEC-009 | Prototyp v0.1 od zera; prototyp v2.0 z listopada tylko jako źródło pomysłów | Zaakceptowana | 2026-12-09 |
 | DEC-008 | Wygrana jak w Balatro: punkty do progu na każdej planszy, bez walki (zamyka Q-002) | Zaakceptowana | 2026-12-09 |
 | DEC-007 | Osie buildów w v0.1: klapki z efektami + modyfikacje kości (zamyka Q-001) | Zaakceptowana | 2026-12-09 |
 | DEC-006 | Dokument projektu + to repo jako źródła prawdy; commity tagowane ID decyzji | Zaakceptowana | 2026-12-09 |
-| DEC-005 | Rdzeń: klasyczny Shut the Box (klapki 1–9, 2k6), roguelite na modyfikatorach | Proponowana | — |
+| DEC-005 | Rdzeń: klasyczny Shut the Box (klapki 1–9, 2k6), roguelite na modyfikatorach; warianty (każda kość osobno, działania na kościach, 3 kości i wybór 2, plansza 1–12) jako ulepszenia w trakcie runu | Zaakceptowana | 2026-12-09 |
 | DEC-004 | Silnik: Godot 4, GDScript | Zaakceptowana | 2026-12-09 |
 | DEC-003 | Testy tylko na prototypie przeglądarkowym budowanym przez agenta | Zaakceptowana | 2026-12 |
 | DEC-002 | Bez prototypu papierowego | Zaakceptowana | 2026-12 |
@@ -25,8 +30,8 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 | --- | --- | --- |
 | Q-009 | Ile stylów gry na premierę (propozycja: 3 w v0.1, 6–8 na premierę) i jak mierzymy bramkę G2? | Otwarte |
 | Q-008 | Zakres prototypu v0.1: liczba plansz, sklep, liczba klapek specjalnych i kości | Otwarte |
-| Q-007 | Jak duży bonus za Shut the Box i jak często ma być osiągalny? | Otwarte |
-| Q-006 | Model rzutów i porażki: stałe rzuty, push your luck czy energia na run? (propozycja DEC-011) | Otwarte |
+| Q-007 | Jak duży bonus za Shut the Box i jak często ma być osiągalny? | Zamknięte → DEC-015 |
+| Q-006 | Model rzutów i porażki: stałe rzuty, push your luck czy energia na run? | Zamknięte → DEC-011 |
 | Q-005 | Cena i model sprzedaży | Otwarte |
 | Q-004 | Styl graficzny i budżet na grafikę | Otwarte |
 | Q-003 | Tytuł handlowy i języki premierowe | Otwarte |
