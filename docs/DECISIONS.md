@@ -6,6 +6,10 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
+| DEC-030 | Parametry [ZAŁ] prototypu zostają tymczasowo do v0.2: próg planszy 1 = 20; złoto 3/1/3; ceny klapka 4, kość 5; po banku klapki zostają zamknięte; auto-bank po ostatnim rzucie; jedna kość, gdy 7–9 zamknięte; balans (Q-011) odłożony do Q-012 | Zaakceptowana | 2026-12-10 |
+| DEC-029 | Styl Ryzyko opiera się na długości serii bez banku (np. bonus od 4. rzutu), nie na Shut the Box; efekty Ryzyka z DEC-025 do przeprojektowania (zamyka Q-010) | Zaakceptowana | 2026-12-10 |
+| DEC-028 | v0.2 pokazuje build: rozpisanie wyniku krok po kroku, podświetlenie efektów, które zadziałały, opis efektu po dotknięciu klapki (zamyka Q-014) | Zaakceptowana | 2026-12-10 |
+| DEC-027 | Kupujesz samo ulepszenie i kładziesz je na wybraną klapkę; Złota Dziewiątka tylko na 9 (zamyka Q-013) | Zaakceptowana | 2026-12-10 |
 | DEC-026 | Mnożnik serii startuje od ×1 i rośnie o +1 za każdy rzut z zamknięciem; bankowanie zeruje go do ×1 (doprecyzowuje DEC-014) | Zaakceptowana | 2026-12-09 |
 | DEC-025 | Treść v0.1: 12 klapek i 6 kości wg [docs/content-v0.1.md](content-v0.1.md) | Zaakceptowana | 2026-12-09 |
 | DEC-024 | Bramka G2 = symulacja + runy Wiktora: bot każdego stylu wygrywa ≥30% runów i żaden styl nie jest >2× lepszy od innego; Wiktor wygrywa 3 różnymi stylami w ≤15 runach (Q-009) | Zaakceptowana | 2026-12-09 |
@@ -37,11 +41,11 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
-| Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Otwarte |
-| Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Otwarte |
+| Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Zamknięte → DEC-028 |
+| Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Zamknięte → DEC-027 |
 | Q-012 | Jak sprawić, by wynik rósł przez cały run (trwałe skalowanie zamiast jednorazowych bonusów)? | Otwarte |
-| Q-011 | Balans liczb: próg planszy 1 (prototyp: 20), osłabienie Łańcuchów (Wachlarz), wzmocnienie Precyzji (sim/RESULTS.md) | Otwarte |
-| Q-010 | Jak naprawić styl Ryzyko? Shut the Box ok. 0,2 razy na run (suma 45 przy 6 rzutach po śr. 7) | Otwarte |
+| Q-011 | Balans liczb: próg planszy 1 (prototyp: 20), osłabienie Łańcuchów (Wachlarz), wzmocnienie Precyzji (sim/RESULTS.md) | Odłożone do Q-012 (DEC-030) |
+| Q-010 | Jak naprawić styl Ryzyko? Shut the Box ok. 0,2 razy na run (suma 45 przy 6 rzutach po śr. 7) | Zamknięte → DEC-029 |
 | Q-009 | Ile stylów gry na premierę (propozycja: 3 w v0.1, 6–8 na premierę) i jak mierzymy bramkę G2? | Zamknięte → DEC-022..024 |
 | Q-008 | Zakres prototypu v0.1: liczba plansz, sklep, liczba klapek specjalnych i kości | Zamknięte → DEC-018..021 |
 | Q-007 | Jak duży bonus za Shut the Box i jak często ma być osiągalny? | Zamknięte → DEC-015 |
