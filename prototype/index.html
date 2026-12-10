@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shut the Box Roguelite v0.2</title>
+<title>Shut the Box Roguelite v0.3</title>
 <meta name="claude:search" content="Przeglądarkowy prototyp gry Shut the Box Roguelite: rzucasz kośćmi i zamykasz drewniane klapki, żeby zdobyć próg punktów na ośmiu planszach. Ulepszenia kładziesz na wybrane klapki i rosną, gdy trafiasz ich układ (Solo, Łańcuch, Strit, Dublet, Seria); po drugiej planszy wybierasz rdzeń zmieniający reguły. Wygląda jak drewniana skrzynka z bordowym suknem. Gra kościana w stylu Balatro, roguelite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .barl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 @media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<div class="top"><div><h1>Shut the Box Roguelite</h1><p class="sub">Prototyp v0.2 · <span id="seedl"></span></p></div>
+<div class="top"><div><h1>Shut the Box Roguelite</h1><p class="sub">Prototyp v0.3 · <span id="seedl"></span></p></div>
 <button id="newrun">Nowy run</button></div>
 <div id="hud"></div>
 
@@ -97,10 +97,10 @@ summary{font-weight:800;cursor:pointer;min-height:32px}
 details li{margin:4px 0}
 .end{text-align:center;padding:24px 8px}.end h2{font-size:clamp(28px,6vw,40px)}
 </style>
-<details><summary>Zasady prototypu v0.2</summary><ul>
+<details><summary>Zasady prototypu v0.3</summary><ul>
 <li>8 plansz, próg rośnie ×1,4. Na planszę masz 6 rzutów i 2 przerzuty (przerzut nie zużywa rzutu).</li>
 <li>Zaznacz klapki o sumie równej rzutowi i zamknij. Punkty = suma klapek × mnożnik. Mnożnik serii startuje od ×1 i rośnie o +1 po każdym zamknięciu.</li>
-<li>Bank przed rzutem dopisuje punkty serii i zeruje mnożnik. Pęknięcie (brak ruchu) kasuje punkty serii i otwiera klapki. Shut the Box: seria ×3, +3 złota.</li>
+<li>Bank przed rzutem dopisuje punkty serii, zeruje mnożnik i otwiera wszystkie klapki. Pęknięcie (brak ruchu) kasuje punkty serii i otwiera klapki. Shut the Box: seria ×3, +3 złota.</li>
 <li><b>Układy:</b> Solo (1 klapka), Łańcuch (3+ klapki), Strit (kolejne wartości, min. 2), Dublet (dwie takie same kości), Seria (4. i dalszy rzut bez banku).</li>
 <li><b>Ulepszenia</b> kładziesz na wybraną klapkę. Działają, gdy klapka zamyka się w swoim układzie, i wtedy rosną na stałe.</li>
 <li><b>Rdzeń</b> wybierasz po planszy 2: Osobno, Trzy kości albo Różnica. Zostaje do końca runu.</li>

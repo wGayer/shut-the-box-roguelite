@@ -8,6 +8,7 @@ const BOTS = {
   chain:     { name: 'Łańcuchy', style: 'chain', core: 'three', buys: true, risk: 0.3, addTabs: true },
   precision: { name: 'Precyzja', style: 'precision', core: 'separate', buys: true, risk: 0.25 },
   risk:      { name: 'Ryzyko', style: 'risk', core: 'diff', buys: true, risk: 0.5 },
+  bankAll:   { name: 'Bankuj zawsze (Łańcuchy)', style: 'chain', core: 'three', buys: true, risk: -1, addTabs: true },
 };
 
 // Na które klapki bot kładzie ulepszenie (kolejność preferencji).

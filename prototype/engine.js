@@ -1,12 +1,12 @@
-// Shut the Box Roguelite — silnik prototypu v0.2
-// Reguły: DEC-005, DEC-011..019, DEC-026..033 (docs/DECISIONS.md).
+// Shut the Box Roguelite — silnik prototypu v0.3
+// Reguły: DEC-005, DEC-011..019, DEC-026..035 (docs/DECISIONS.md).
 // Parametry [ZAŁ] to założenia prototypu (DEC-030), do weryfikacji symulacją.
 // Działa w przeglądarce (window.STB) i w Node (require).
 (function (root) {
   'use strict';
 
   const CONFIG = {
-    version: '0.2',
+    version: '0.3',
     boards: 8,               // DEC-018
     rollsPerBoard: 6,        // DEC-013
     rerollsPerBoard: 2,      // DEC-013
@@ -278,8 +278,10 @@
   function bank(s) {
     const b = s.board;
     if (s.phase !== 'board' || b.roll || b.unbanked <= 0) return false;
-    log(s, `Bank: +${b.unbanked} (razem ${b.banked + b.unbanked}/${b.target}).`);
-    doBank(s); s.stats.banks++; afterAction(s);
+    log(s, `Bank: +${b.unbanked} (razem ${b.banked + b.unbanked}/${b.target}). Plansza otwarta.`);
+    doBank(s); s.stats.banks++;
+    b.open = s.tabs.map(() => true); // DEC-035
+    afterAction(s);
     return true;
   }
   function bust(s) {

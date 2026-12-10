@@ -6,6 +6,7 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
+| DEC-035 | Bank otwiera wszystkie klapki (zastępuje punkt DEC-030 „po banku klapki zostają zamknięte”); warunek: bot „bankuj zawsze” wyraźnie gorszy od botów ryzykujących, inaczej limit banków (DEC-011) (zamyka Q-016) | Zaakceptowana | 2026-12-10 |
 | DEC-034 | Bramka G2 dodatkowo: bot „losowy build” wygrywa rzadziej niż bot każdego stylu (uzupełnia DEC-024) | Zaakceptowana | 2026-12-10 |
 | DEC-033 | Treść v0.2: 5 układów, 3 rdzenie, 12 ulepszeń, 6 kości wg dokumentu projektu, sekcja „Treść prototypu v0.2” (zastępuje DEC-025) | Zaakceptowana | 2026-12-10 |
 | DEC-032 | Różne buildy przez 3 warstwy: układy zamknięcia jako cel buildu, rdzenie zmieniające reguły (warianty z DEC-005), sprzeczne potrzeby kości i planszy (zamyka Q-015) | Zaakceptowana | 2026-12-10 |
@@ -45,7 +46,7 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
-| Q-016 | Jak usunąć ślepy zaułek, gdy na planszy zostaje 1–2 klapki, a próg jest daleko? (test v0.2) | Otwarte |
+| Q-016 | Jak usunąć ślepy zaułek, gdy na planszy zostaje 1–2 klapki, a próg jest daleko? (test v0.2) | Zamknięte → DEC-035 |
 | Q-015 | Jak sprawić, by buildy grały naprawdę inaczej, a nie tylko dawały inne bonusy do tej samej akcji? | Zamknięte → DEC-032 |
 | Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Zamknięte → DEC-028 |
 | Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Zamknięte → DEC-027 |

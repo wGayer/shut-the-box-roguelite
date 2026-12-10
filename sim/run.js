@@ -29,17 +29,18 @@ function simulate(t1) {
   const wins = STYLES.filter(k => res[k]).map(k => res[k].win);
   const g2a = wins.every(w => w >= 0.3) && Math.max(...wins) <= 2 * Math.min(...wins);
   const g2b = !res.mixed || wins.every(w => w > res.mixed.win);
-  return { res, g2a, g2b };
+  const pushOk = !res.bankAll || !res.chain || res.bankAll.win < res.chain.win * 0.75;
+  return { res, g2a, g2b, pushOk };
 }
 
 const pct = x => (100 * x).toFixed(1) + '%';
 const out = [];
 for (const t1 of t1s) {
-  const { res, g2a, g2b } = simulate(t1);
+  const { res, g2a, g2b, pushOk } = simulate(t1);
   out.push(`\n## Próg planszy 1 = ${t1} (×1,4 na planszę), ${runs} runów na bota${Object.keys(extra).length ? ', ' + JSON.stringify(extra) : ''}\n`);
   out.push('| Bot | Wygrane runy | Śr. plansz | Najlepszy rzut (śr.) | Pęknięcia / run | Solo / Łańcuch / Strit / Dublet / Seria na run |');
   out.push('| --- | ---: | ---: | ---: | ---: | --- |');
   for (const r of Object.values(res)) out.push(`| ${r.name} | ${pct(r.win)} | ${r.boards.toFixed(2)} | ${Math.round(r.best)} | ${r.busts.toFixed(1)} | ${r.combos.join(' / ')} |`);
-  out.push(`\nG2 — style ≥30% i ≤2× (DEC-024): **${g2a ? 'tak' : 'nie'}** · losowy build najsłabszy (DEC-034): **${g2b ? 'tak' : 'nie'}**`);
+  out.push(`\nG2 — style ≥30% i ≤2× (DEC-024): **${g2a ? 'tak' : 'nie'}** · losowy build najsłabszy (DEC-034): **${g2b ? 'tak' : 'nie'}** · „bankuj zawsze” wyraźnie gorszy od Łańcuchów, <75% ich wygranych (DEC-035): **${pushOk ? 'tak' : 'nie'}**`);
 }
 console.log(out.join('\n'));
