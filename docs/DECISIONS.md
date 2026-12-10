@@ -6,6 +6,9 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
+| DEC-034 | Bramka G2 dodatkowo: bot „losowy build” wygrywa rzadziej niż bot każdego stylu (uzupełnia DEC-024) | Proponowana | 2026-12-10 |
+| DEC-033 | Treść v0.2: 5 układów, 3 rdzenie, 12 ulepszeń, 6 kości wg dokumentu projektu, sekcja „Treść prototypu v0.2” (zastępuje DEC-025) | Proponowana | 2026-12-10 |
+| DEC-032 | Różne buildy przez 3 warstwy: układy zamknięcia jako cel buildu, rdzenie zmieniające reguły (warianty z DEC-005), sprzeczne potrzeby kości i planszy (zamyka Q-015) | Zaakceptowana | 2026-12-10 |
 | DEC-031 | Skalowanie: w v0.2 klapki z ulepszeniem rosną na stałe po każdym zamknięciu; talizmany dochodzą przy vertical slice (zamyka Q-012) | Zaakceptowana | 2026-12-10 |
 | DEC-030 | Parametry [ZAŁ] prototypu zostają tymczasowo do v0.2: próg planszy 1 = 20; złoto 3/1/3; ceny klapka 4, kość 5; po banku klapki zostają zamknięte; auto-bank po ostatnim rzucie; jedna kość, gdy 7–9 zamknięte; balans (Q-011) odłożony do Q-012 | Zaakceptowana | 2026-12-10 |
 | DEC-029 | Styl Ryzyko opiera się na długości serii bez banku (np. bonus od 4. rzutu), nie na Shut the Box; efekty Ryzyka z DEC-025 do przeprojektowania (zamyka Q-010) | Zaakceptowana | 2026-12-10 |
@@ -42,7 +45,7 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
-| Q-015 | Jak sprawić, by buildy grały naprawdę inaczej, a nie tylko dawały inne bonusy do tej samej akcji? | Otwarte |
+| Q-015 | Jak sprawić, by buildy grały naprawdę inaczej, a nie tylko dawały inne bonusy do tej samej akcji? | Zamknięte → DEC-032 |
 | Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Zamknięte → DEC-028 |
 | Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Zamknięte → DEC-027 |
 | Q-012 | Jak sprawić, by wynik rósł przez cały run (trwałe skalowanie zamiast jednorazowych bonusów)? | Zamknięte → DEC-031 |
