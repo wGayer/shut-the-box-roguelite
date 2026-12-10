@@ -6,8 +6,8 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Decyzja | Status | Data |
 | --- | --- | --- | --- |
-| DEC-034 | Bramka G2 dodatkowo: bot „losowy build” wygrywa rzadziej niż bot każdego stylu (uzupełnia DEC-024) | Proponowana | 2026-12-10 |
-| DEC-033 | Treść v0.2: 5 układów, 3 rdzenie, 12 ulepszeń, 6 kości wg dokumentu projektu, sekcja „Treść prototypu v0.2” (zastępuje DEC-025) | Proponowana | 2026-12-10 |
+| DEC-034 | Bramka G2 dodatkowo: bot „losowy build” wygrywa rzadziej niż bot każdego stylu (uzupełnia DEC-024) | Zaakceptowana | 2026-12-10 |
+| DEC-033 | Treść v0.2: 5 układów, 3 rdzenie, 12 ulepszeń, 6 kości wg dokumentu projektu, sekcja „Treść prototypu v0.2” (zastępuje DEC-025) | Zaakceptowana | 2026-12-10 |
 | DEC-032 | Różne buildy przez 3 warstwy: układy zamknięcia jako cel buildu, rdzenie zmieniające reguły (warianty z DEC-005), sprzeczne potrzeby kości i planszy (zamyka Q-015) | Zaakceptowana | 2026-12-10 |
 | DEC-031 | Skalowanie: w v0.2 klapki z ulepszeniem rosną na stałe po każdym zamknięciu; talizmany dochodzą przy vertical slice (zamyka Q-012) | Zaakceptowana | 2026-12-10 |
 | DEC-030 | Parametry [ZAŁ] prototypu zostają tymczasowo do v0.2: próg planszy 1 = 20; złoto 3/1/3; ceny klapka 4, kość 5; po banku klapki zostają zamknięte; auto-bank po ostatnim rzucie; jedna kość, gdy 7–9 zamknięte; balans (Q-011) odłożony do Q-012 | Zaakceptowana | 2026-12-10 |
