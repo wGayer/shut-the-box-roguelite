@@ -45,6 +45,7 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
+| Q-016 | Jak usunąć ślepy zaułek, gdy na planszy zostaje 1–2 klapki, a próg jest daleko? (test v0.2) | Otwarte |
 | Q-015 | Jak sprawić, by buildy grały naprawdę inaczej, a nie tylko dawały inne bonusy do tej samej akcji? | Zamknięte → DEC-032 |
 | Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Zamknięte → DEC-028 |
 | Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Zamknięte → DEC-027 |
