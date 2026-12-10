@@ -37,6 +37,9 @@ Statusy: Proponowana → Zaakceptowana / Odrzucona. Zmiana zaakceptowanej decyzj
 
 | ID | Pytanie | Status |
 | --- | --- | --- |
+| Q-014 | Jak pokazać działanie buildu na ekranie (rozpisanie wyniku, podświetlenie efektów, opisy)? | Otwarte |
+| Q-013 | Czy gracz sam wybiera klapkę, na którą trafia kupione ulepszenie? | Otwarte |
+| Q-012 | Jak sprawić, by wynik rósł przez cały run (trwałe skalowanie zamiast jednorazowych bonusów)? | Otwarte |
 | Q-011 | Balans liczb: próg planszy 1 (prototyp: 20), osłabienie Łańcuchów (Wachlarz), wzmocnienie Precyzji (sim/RESULTS.md) | Otwarte |
 | Q-010 | Jak naprawić styl Ryzyko? Shut the Box ok. 0,2 razy na run (suma 45 przy 6 rzutach po śr. 7) | Otwarte |
 | Q-009 | Ile stylów gry na premierę (propozycja: 3 w v0.1, 6–8 na premierę) i jak mierzymy bramkę G2? | Zamknięte → DEC-022..024 |
