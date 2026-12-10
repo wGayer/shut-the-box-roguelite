@@ -1,4 +1,39 @@
-# Wyniki symulacji — prototyp v0.1 (2026-12-09)
+# Wyniki symulacji — prototyp v0.2 (2026-12-10)
+
+Uruchomienie: `node sim/run.js --runs 500 --t1 20`. Treść: DEC-033, kryterium G2: DEC-024 + DEC-034.
+
+## Wnioski
+
+1. **Style grają już inaczej.** Profile układów się rozjechały: Precyzja robi ok. 19 Solo na run, Łańcuchy ok. 7,6 Łańcucha (inne style 1–2), Ryzyko najwięcej Stritów i Serii. W v0.1 wszystkie boty grały tak samo.
+2. **Wynik rośnie przez run.** Najlepsze pojedyncze zamknięcie: 44 pkt bez buildu, 110–223 z buildem.
+3. **G2 dalej niespełnione.** Łańcuchy 97,8%, Precyzja 24,6%, Ryzyko 14,8%; losowy build (71,2%) jest silniejszy od dwóch stylów.
+4. **Rdzeń Trzy kości jest za silny dla każdego stylu** — tabela poniżej (próg 25, 150 runów): z nim Precyzja wygrywa 87%, bez niego 8–10%. Nawet wariant „tylko suma 3 kości” (`threePick: false`) daje Precyzji 39%.
+5. **Ulepszenia Łańcuchów są najmocniejsze** — Łańcuchy wygrywają 70–75% także z cudzym rdzeniem.
+
+## Styl × rdzeń (próg 25, 150 runów)
+
+| Bot | Osobno | Trzy kości | Różnica |
+| --- | ---: | ---: | ---: |
+| Łańcuchy | 75% | 91% | 70% |
+| Precyzja | 10% | 87% | 8% |
+| Ryzyko | 2% | 69% | 4% |
+| Bez buildu | 0% | 15% | 0% |
+
+## Próg planszy 1 = 20 (×1,4 na planszę), 500 runów na bota
+
+| Bot | Wygrane runy | Śr. plansz | Najlepszy rzut (śr.) | Pęknięcia / run | Solo / Łańcuch / Strit / Dublet / Seria na run |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Bez buildu | 9.8% | 5.64 | 44 | 0.6 | 12.8 / 2.7 / 2.5 / 5.9 / 5.5 |
+| Losowy build | 71.2% | 7.39 | 154 | 0.4 | 10.5 / 5.9 / 3.6 / 6.0 / 2.6 |
+| Łańcuchy | 97.8% | 7.95 | 223 | 0.0 | 4.6 / 7.6 / 2.8 / 7.1 / 0.5 |
+| Precyzja | 24.6% | 6.35 | 110 | 0.4 | 18.9 / 1.7 / 2.5 / 4.1 / 6.2 |
+| Ryzyko | 14.8% | 6.28 | 70 | 0.7 | 14.9 / 1.1 / 4.1 / 4.1 / 6.3 |
+
+G2 — style ≥30% i ≤2× (DEC-024): **nie** · losowy build najsłabszy (DEC-034): **nie**
+
+---
+
+# Archiwum: v0.1
 
 Uruchomienie: `node sim/run.js --runs 1000 --sweep 15,20,25` (boty w `sim/bots.js`, silnik `prototype/engine.js`).
 Kryterium G2 (DEC-024): bot każdego stylu wygrywa ≥30% runów i żaden styl nie jest >2× lepszy od innego.

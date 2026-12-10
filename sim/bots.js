@@ -1,60 +1,52 @@
-// Boty do symulacji balansu (DEC-024): jeden na styl + punkty odniesienia.
+// Boty do symulacji balansu v0.2 (DEC-024, DEC-034): jeden na styl + punkty odniesienia.
 'use strict';
 const S = require('../prototype/engine.js');
 
 const BOTS = {
   baseline:  { name: 'Bez buildu', style: null, buys: false, risk: 0.25 },
   mixed:     { name: 'Losowy build', style: 'any', buys: true, risk: 0.3 },
-  chain:     { name: 'Łańcuchy', style: 'chain', buys: true, risk: 0.3 },
-  precision: { name: 'Precyzja', style: 'precision', buys: true, risk: 0.25 },
-  risk:      { name: 'Ryzyko', style: 'risk', buys: true, risk: 0.45, removeTabs: true },
+  chain:     { name: 'Łańcuchy', style: 'chain', core: 'three', buys: true, risk: 0.3, addTabs: true },
+  precision: { name: 'Precyzja', style: 'precision', core: 'separate', buys: true, risk: 0.25 },
+  risk:      { name: 'Ryzyko', style: 'risk', core: 'diff', buys: true, risk: 0.5 },
 };
 
-function chooseOneDie(s) {
-  if (!S.canOneDie(s)) return false;
-  return S.bustChance(s, true) < S.bustChance(s, false);
-}
+// Na które klapki bot kładzie ulepszenie (kolejność preferencji).
+const PLACE = {
+  scope: [6, 5, 4, 7, 3, 8], double: [6, 4, 8, 5, 7, 2], gold9: [9], anchor: [7, 6, 8, 5],
+  fan: [1, 2, 3, 4, 5], cascade: [2, 1, 3, 4, 5], twin: [1, 2, 3, 4], domino: [1, 2, 3, 4, 5],
+  gambler: [1, 2, 3, 4, 5], stairs: [4, 5, 3, 6, 2], piggy: [2, 1, 3, 4], net: [9, 8, 7],
+};
 
-// Ocena zamknięcia: punkty teraz + szansa przeżycia następnego rzutu × wartość kontynuacji.
-function evaluate(s, sel, bot) {
-  const b = s.board;
-  const p = S.previewClose(s, sel);
-  let value = p.points;
-  if (p.stb) {
-    const m = S.has(s, 'keystone') ? s.cfg.fx.keystone : s.cfg.stbMult;
-    return value + (b.unbanked + p.points) * (m - 1) + 50;
-  }
+function chooseOneDie(s) { return S.canOneDie(s) && S.bustChance(s, true) < S.bustChance(s, false); }
+
+function evaluate(s, m) {
+  const b = s.board, p = m.p;
+  const growth = p.groups.reduce((a, g) => a + g.triggered.filter(i => S.BY_ID[s.tabs[i].sp].grows).length, 0);
+  const value = p.points + growth * 6;
+  if (p.stb) return value + (b.unbanked + p.points) * (s.cfg.stbMult - 1) + 50;
   if (b.rollsLeft === 0) return value;
   const saved = b.open.slice();
   p.closed.forEach(i => { b.open[i] = false; });
-  const savedMult = b.mult; b.mult += p.inc;
   const surv = 1 - S.bustChance(s, chooseOneDie(s));
-  b.mult = savedMult; b.open = saved;
-  const cont = (b.mult + p.inc) * 7 + (b.unbanked + p.points) * 0.5;
-  return value + surv * cont;
+  b.open = saved;
+  return value + surv * ((b.mult + p.inc) * 7 + (b.unbanked + p.points) * 0.5);
 }
 
-function bestMove(s, bot) {
+function bestMove(s) {
   const r = s.board.roll;
-  const adj = r.dice.map((d, i) => S.canAdjust(s, i) ? i : -1).filter(i => i >= 0);
   const orig = r.dice.map(d => d.value);
-  const tryAssign = (assign) => {
+  const adj = r.dice.map((d, i) => S.canAdjust(s, i) ? i : -1).filter(i => i >= 0);
+  const wild = adj.filter(i => r.dice[i].id === 'wild'), settable = adj.filter(i => r.dice[i].id === 'settable');
+  const combos = idxs => idxs.reduce((acc, i) => acc.flatMap(a => [1, 2, 3, 4, 5, 6].map(v => a.concat([[i, v]]))), [[]]);
+  const tryAssign = assign => {
     assign.forEach(([i, v]) => { r.dice[i].value = v; });
-    const subs = S.subsetsWithSum(s, S.rollSum(r));
     let best = null;
-    for (const sel of subs) {
-      const v = evaluate(s, sel, bot);
-      if (!best || v > best.v) best = { v, sel, assign };
-    }
+    for (const m of S.listMoves(s)) { const v = evaluate(s, m); if (!best || v > best.v) best = { v, sel: m.sel, assign }; }
     r.dice.forEach((d, i) => { d.value = orig[i]; });
     return best;
   };
   let best = tryAssign([]);
-  // Joker zawsze wolno ustawić; kość ustawialną bot zużywa tylko w razie pęknięcia.
-  const wild = adj.filter(i => r.dice[i].id === 'wild');
-  const settable = adj.filter(i => r.dice[i].id === 'settable');
-  const combos = (idxs) => idxs.reduce((acc, i) => acc.flatMap(a => [1, 2, 3, 4, 5, 6].map(v => a.concat([[i, v]]))), [[]]);
-  if (wild.length) for (const a of combos(wild)) { const m = tryAssign(a); if (m && (!best || m.v > best.v)) best = m; }
+  for (const a of combos(wild)) if (a.length) { const m = tryAssign(a); if (m && (!best || m.v > best.v)) best = m; }
   if (!best && settable.length) for (const a of combos(settable.concat(wild))) { const m = tryAssign(a); if (m && (!best || m.v > best.v)) best = m; }
   return best;
 }
@@ -72,55 +64,55 @@ function playBoard(s, bot) {
       S.roll(s, chooseOneDie(s));
       continue;
     }
-    const m = bestMove(s, bot);
-    if (m) {
-      m.assign.forEach(([i, v]) => S.adjust(s, i, v));
-      S.close(s, m.sel);
-    } else if (b.rerolls > 0) S.reroll(s);
+    const m = bestMove(s);
+    if (m) { m.assign.forEach(([i, v]) => S.adjust(s, i, v)); S.close(s, m.sel); }
+    else if (b.rerolls > 0) S.reroll(s);
     else S.giveUp(s);
   }
 }
 
-function wantOffer(s, bot, o) {
-  const c = S.BY_ID[o.id];
-  if (bot.style !== 'any' && c.style !== bot.style) return false;
-  if (o.kind === 'tab') {
-    const t = s.tabs.find(t => t.v === o.value);
-    if (t && t.sp && (bot.style === 'any' || S.BY_ID[t.sp].style === bot.style)) return false;
-  } else if (o.id === 'echo') {
-    if (s.echo) return false;
-  } else {
-    if (!s.dice.includes('d6')) return false;
+function placeTarget(s, bot, id) {
+  for (const v of PLACE[id] || []) {
+    const i = s.tabs.findIndex(t => t.v === v);
+    if (i < 0 || !S.canPlace(s, id, i)) continue;
+    const cur = s.tabs[i].sp && S.BY_ID[s.tabs[i].sp];
+    if (!cur) return i;
+    if (bot.style !== 'any' && cur.style !== bot.style) return i;
   }
-  return true;
+  return -1;
 }
 
 function shop(s, bot) {
   if (!bot.buys) return S.leaveShop(s);
   let rerolled = 0;
-  for (;;) {
-    const k = s.shop.offers.findIndex(o => !o.sold && o.price <= s.gold && wantOffer(s, bot, o));
-    if (k >= 0 && S.buy(s, k)) continue;
-    if (k >= 0) s.shop.offers[k].sold = true; // nie da się kupić — pomiń
-    if (rerolled < 2 && s.gold >= s.shop.rerollPrice + s.cfg.priceTab) { S.shopReroll(s); rerolled++; continue; }
+  for (let guard = 0; guard < 30; guard++) {
+    let bought = false;
+    for (let k = 0; k < 3 && !bought; k++) {
+      const o = s.shop.offers[k];
+      if (o.sold || o.price > s.gold) continue;
+      const c = S.BY_ID[o.id];
+      if (bot.style !== 'any' && c.style !== bot.style) continue;
+      if (o.kind === 'up') { const i = placeTarget(s, bot, o.id); if (i >= 0) bought = S.buy(s, k, i); }
+      else if (o.id === 'echo') { if (!s.echo) bought = S.buy(s, k); }
+      else if (s.dice.includes('d6')) bought = S.buy(s, k, s.dice.indexOf('d6'));
+      if (!bought) o.sold = true; // nie pasuje — pomiń
+    }
+    if (bought) continue;
+    if (rerolled < 2 && s.gold >= s.shop.rerollPrice + s.cfg.priceUpgrade) { S.shopReroll(s); rerolled++; continue; }
     break;
   }
-  if (bot.removeTabs) {
-    while (s.tabs.length > 7 && s.gold >= s.cfg.priceRemoveTab) {
-      const i = s.tabs.findIndex(t => !t.sp);
-      if (i < 0) break;
-      S.removeTab(s, i);
-    }
-  }
+  if (bot.addTabs) while (S.addTab(s)) { /* do 12 */ }
   S.leaveShop(s);
 }
 
 function playRun(seed, bot, cfg) {
   const s = S.newRun(seed, cfg);
-  while (s.phase === 'board' || s.phase === 'shop') {
-    if (s.phase === 'board') playBoard(s, bot); else shop(s, bot);
+  for (let guard = 0; guard < 100 && ['board', 'shop', 'core'].includes(s.phase); guard++) {
+    if (s.phase === 'board') playBoard(s, bot);
+    else if (s.phase === 'core') S.chooseCore(s, bot.core || S.CORES[seed % 3].id);
+    else shop(s, bot);
   }
-  return { won: s.phase === 'won', boards: s.boardIndex + (s.phase === 'won' ? 1 : 0), stb: s.stats.stb, busts: s.stats.busts };
+  return { won: s.phase === 'won', boards: s.boardIndex + (s.phase === 'won' ? 1 : 0), stb: s.stats.stb, busts: s.stats.busts, best: s.stats.best, combos: s.stats.combos };
 }
 
 module.exports = { BOTS, playRun };
